@@ -3,10 +3,21 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Security\CsrfHelper;
 use RuntimeException;
 
 abstract class BaseController
 {
+    protected function validateCsrf(): void
+    {
+        $token = $_POST['_csrf_token'] ?? null;
+
+        if (!CsrfHelper::validate($token)) {
+            http_response_code(403);
+            die('403 Forbidden: Помилка безпеки — недійсний або відсутній CSRF-токен.');
+        }
+    }
+
     protected function render(string $view, array $data = []): void
     {
         extract($data);

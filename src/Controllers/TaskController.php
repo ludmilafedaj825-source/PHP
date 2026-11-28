@@ -41,9 +41,10 @@ class TaskController extends BaseController
         ]);
     }
 
-    public function store(): void
+   public function store(): void
     {
         $this->requireAuth();
+        $this->validateCsrf(); // Захист від CSRF-атаки
 
         $userId = (int) $_SESSION['user_id'];
         $title = $_POST['title'] ?? '';
@@ -52,7 +53,7 @@ class TaskController extends BaseController
         try {
             $this->taskService->createTask($userId, $title, !empty($deadline) ? $deadline : null);
             $this->redirect('/');
-        } catch (InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException $e) {
             $this->render('tasks/create', [
                 'pageTitle' => 'Нове завдання — TaskFlow',
                 'errors'    => [$e->getMessage()],
@@ -64,6 +65,7 @@ class TaskController extends BaseController
     public function complete(): void
     {
         $this->requireAuth();
+        $this->validateCsrf(); // Захист від CSRF-атаки
 
         $userId = (int) $_SESSION['user_id'];
         $taskId = (int) ($_POST['id'] ?? 0);
@@ -75,6 +77,7 @@ class TaskController extends BaseController
     public function delete(): void
     {
         $this->requireAuth();
+        $this->validateCsrf(); // Захист від CSRF-атаки
 
         $userId = (int) $_SESSION['user_id'];
         $taskId = (int) ($_POST['id'] ?? 0);

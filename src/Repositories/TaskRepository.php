@@ -29,10 +29,20 @@ class TaskRepository implements TaskStorageInterface
     {
         $offset = ($page - 1) * $perPage;
 
-        $sql = "SELECT id, user_id, title, is_completed, deadline, created_at, updated_at 
-                FROM tasks 
-                WHERE user_id = :user_id 
-                ORDER BY created_at DESC 
+        // Один ефективний SQL-запит із об'єднанням таблиць замість N+1 окремих звернень
+        $sql = "SELECT 
+                    t.id, 
+                    t.user_id, 
+                    t.title, 
+                    t.is_completed, 
+                    t.deadline, 
+                    t.created_at, 
+                    t.updated_at,
+                    u.username AS author_name 
+                FROM tasks t 
+                LEFT JOIN users u ON t.user_id = u.id 
+                WHERE t.user_id = :user_id 
+                ORDER BY t.created_at DESC 
                 LIMIT :limit OFFSET :offset";
 
         $stmt = $this->pdo->prepare($sql);
@@ -50,7 +60,8 @@ class TaskRepository implements TaskStorageInterface
                 isCompleted: (bool) $row['is_completed'],
                 deadline: $row['deadline'],
                 createdAt: $row['created_at'],
-                updatedAt: $row['updated_at']
+                updatedAt: $row['updated_at'],
+                authorName: $row['author_name'] ?? null
             );
         }
 

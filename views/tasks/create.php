@@ -5,21 +5,24 @@
         <div class="alert alert-danger">
             <ul>
                 <?php foreach ($errors as $error): ?>
-                    <li><?= htmlspecialchars($error) ?></li>
+                    <li><?= e($error) ?></li>
                 <?php endforeach; ?>
             </ul>
         </div>
     <?php endif; ?>
 
     <form method="POST" action="/tasks/create" class="task-form">
+        <!-- Захист від CSRF: передача токена у прихованому полі -->
+        <input type="hidden" name="_csrf_token" value="<?= e(\App\Security\CsrfHelper::getToken()) ?>">
+
         <div class="form-group">
             <label for="title">Назва завдання *</label>
             <input 
                 type="text" 
                 id="title" 
                 name="title" 
-                value="<?= htmlspecialchars($old['title'] ?? '') ?>" 
-                placeholder="Введіть суть завдання..." 
+                value="<?= e($old['title'] ?? '') ?>" 
+                placeholder="Введіть назву завдання..." 
                 required 
                 autofocus
             >
@@ -31,7 +34,7 @@
                 type="datetime-local" 
                 id="deadline" 
                 name="deadline" 
-                value="<?= htmlspecialchars($old['deadline'] ?? '') ?>"
+                value="<?= e($old['deadline'] ?? '') ?>"
             >
         </div>
 

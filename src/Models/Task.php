@@ -14,7 +14,8 @@ class Task
         public bool $isCompleted = false,
         public ?string $deadline = null,
         ?string $createdAt = null,
-        ?string $updatedAt = null
+        ?string $updatedAt = null,
+        public ?string $authorName = null // Додане поле для імені автора зі зв'язку JOIN
     ) {
         $this->createdAt = $createdAt ?? date('Y-m-d H:i:s');
         $this->updatedAt = $updatedAt;

@@ -21,12 +21,14 @@
                 <span class="badge <?= $task->isCompleted ? 'badge-success' : 'badge-pending' ?>">
                     <?= $task->isCompleted ? 'Виконано' : 'В процесі' ?>
                 </span>
+                <span class="author">👤 Автор: <?= e($task->authorName ?? 'Я') ?></span>
             </div>
         </div>
 
         <div class="task-actions">
             <form method="POST" action="/tasks/complete" style="display:inline">
                 <input type="hidden" name="id" value="<?= $task->id ?>">
+                <input type="hidden" name="_csrf_token" value="<?= e(\App\Security\CsrfHelper::getToken()) ?>">
                 <button type="submit" class="btn btn-icon btn-toggle" title="Змінити статус">
                     <?= $task->isCompleted ? '↩ Відновити' : '✓ Завершити' ?>
                 </button>
@@ -34,6 +36,7 @@
 
             <form method="POST" action="/tasks/delete" style="display:inline">
                 <input type="hidden" name="id" value="<?= $task->id ?>">
+                <input type="hidden" name="_csrf_token" value="<?= e(\App\Security\CsrfHelper::getToken()) ?>">
                 <button type="submit" class="btn btn-icon btn-delete" onclick="return confirm('Видалити завдання?')" title="Видалити">
                     ✕
                 </button>

@@ -9,6 +9,7 @@
     <?php endif; ?>
 
     <form method="POST" action="/login" class="auth-form">
+        <input type="hidden" name="_csrf_token" value="<?= e(\App\Security\CsrfHelper::getToken()) ?>">
         <div class="form-group">
             <label for="username">Логін або Email</label>
             <input 
